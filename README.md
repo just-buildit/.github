@@ -575,3 +575,7 @@ reasoned about.
     `just-makeit` already does this well.
 - **Templates as files**, not Python heredocs. Diffs against real generated
     projects stay readable.
+
+## Authors
+
+Matthew T. Hunter, Ph.D. and Claude Code et al. (AI Assistance)
