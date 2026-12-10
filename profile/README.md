@@ -63,7 +63,7 @@ deps under `[dev.*]`) is dropped in pre-populated so the next
 contributor lands running. You write the algorithm; nothing else.
 
 **Any project, anywhere** — drop a `bootstrap.toml` at the repo root and
-run `jbx install-deps`. System packages for apt/pacman/brew/dnf/zypper/msys2
+run `jbx install-deps`. System packages for apt/pacman/brew/dnf/zypper/winget
 are detected and installed. No Python, no Docker, no setup.
 
 **One-off scripts** — `jbx <name>` fetches, runs, and discards. Detects
