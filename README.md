@@ -63,8 +63,9 @@ deps under `[dev.*]`) is dropped in pre-populated so the next
 contributor lands running. You write the algorithm; nothing else.
 
 **Any project, anywhere** — drop a `bootstrap.toml` at the repo root and
-run `jbx install-deps`. System packages for apt/pacman/brew/dnf/zypper/msys2
-are detected and installed. No Python, no Docker, no setup.
+run `jbx install-deps`. System packages for apt/pacman/brew/dnf/zypper/apk
+are detected and installed, and native Windows installs through winget. No
+Python, no Docker, no setup.
 
 **One-off scripts** — `jbx <name>` fetches, runs, and discards. Detects
 bash or Python from shebang/extension; Python scripts pick up PEP 723
@@ -160,7 +161,7 @@ ______________________________________________________________________
     just-buildit, the PEP 517 backend, which never opens it. It carries
     both halves: the declarative system-package list grouped by purpose
     (`runtime`, `dev`) and package manager (`apt`, `pacman`, `brew`, `dnf`,
-    `zypper`, `msys2`), and the `[tools.*]` table. `jb.toml` and
+    `zypper`, `apk`, `winget`), and the `[tools.*]` table. `jb.toml` and
     `jb-deps.toml` are the deprecated former names, still read with a
     warning.
 - **Namespaced invocation** — `jbx [NS:]NAME`. A namespace resolves to a
