@@ -124,21 +124,24 @@ fails on any difference, so the copy in your repo cannot quietly become a fork.
 
 ## Get started
 
+The same lines work on Linux, macOS and Windows, with
+[uv](https://docs.astral.sh/uv/getting-started/installation/), CMake and a C
+compiler:
+
 ```sh
-# Install jbx (and just-runit, the same runner's full name)
-. <(curl -sSL https://just-buildit.github.io/get-jb.sh)
-
-# Install just-makeit, then stand up a Python+C extension
-# (drops a bootstrap.toml with build deps pre-populated under [dev.*])
-pip install just-makeit
-just-makeit new my_project --object engine --state gain:double:1.0
+uvx just-makeit new my_project --object engine --state gain:double:1.0
 cd my_project
+uvx --with numpy just-makeit test
+```
 
-# Install those build deps for your platform (apt/pacman/brew/dnf/...)
-jbx install-deps
+That is a tested C library and Python extension, before you write a line.
 
-# Build and test — green on first run
-make && make test
+On Windows, [Building on Windows](https://just-buildit.github.io/just-makeit/windows/)
+has the line that installs the compiler. On Linux and macOS, `jbx install-deps`
+installs a project's system packages, and this installs `jbx`:
+
+```sh
+. <(curl -sSL https://just-buildit.github.io/get-jb.sh)
 ```
 
 ## License
